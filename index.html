@@ -84,14 +84,34 @@
   .aviso { margin-top: 20px; font-size: 18px; font-style: italic; }
   .aviso:not(:empty) { padding: 4px 18px; border-radius: 30px; background: rgba(255,250,240,.85); }
 
-  /* Vista de cada persona */
-  .carta { width: 100%; max-width: 560px; padding: 32px 24px; border-radius: 18px;
+  /* Barra de razones */
+  .progreso { width: 100%; max-width: 520px; margin-bottom: 26px; font-size: 23px; font-style: italic; }
+  .linea { height: 10px; margin-top: 10px; border-radius: 10px; background: rgba(255,255,255,.7);
+    box-shadow: inset 0 1px 3px rgba(15,64,86,.2); overflow: hidden; }
+  .linea span { display: block; height: 100%; width: 0; border-radius: 10px;
+    background: linear-gradient(90deg, #6fb0bd, #12384c); transition: width 1.2s ease; }
+
+  /* Página de cada persona */
+  .carta { width: 100%; max-width: 640px; padding: 30px 20px; border-radius: 18px;
     background: #fffaf0; box-shadow: 0 14px 40px rgba(15,64,86,.25); }
-  .carta .mensaje { font-size: 22px; line-height: 1.5; white-space: pre-line; margin-top: 12px; }
-  .fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
-  .fotos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #fff; padding: 7px 7px 24px;
-    box-shadow: 0 4px 14px rgba(0,0,0,.18); transform: rotate(-2deg); }
-  .fotos img:nth-child(even) { transform: rotate(2deg); }
+  .carta .titulo { font-size: clamp(38px, 8vw, 60px); margin-bottom: 20px; }
+  .carta p { font-size: 21px; line-height: 1.55; font-weight: 500; text-align: left; margin-top: 16px; overflow-wrap: break-word; }
+  .fotos { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 28px 0; }
+  .fotos figure { flex: 1; min-width: 0; background: #fff; padding: 7px 7px 22px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.18); transform: rotate(-1.6deg); }
+  .fotos figure:nth-child(even) { transform: rotate(1.8deg); }
+  .fotos figure:only-child { max-width: 420px; }
+  .fotos img { display: block; width: 100%; height: auto; }
+  .razones { margin-top: 36px; padding-top: 22px; border-top: 1px dashed #6fb0bd; }
+  .razones h3 { font-family: "Parisienne", cursive; font-weight: 400; font-size: 36px; line-height: 1.3; }
+  .razones ol { list-style: none; counter-reset: r; margin-top: 16px; text-align: left; }
+  .razones li { counter-increment: r; display: flex; gap: 14px; align-items: center; margin-top: 12px;
+    padding: 14px 16px; border-radius: 16px; background: #e4f0ee; font-size: 20px; line-height: 1.35; }
+  .razones li::before { content: counter(r); flex: none; width: 34px; height: 34px; border-radius: 50%;
+    display: grid; place-items: center; background: #12384c; color: #fffaf0; font-variant-numeric: lining-nums; }
+  #volver { background: #fffaf0; }
+  #volver:hover { background: #12384c; }
+  .pendiente { font-style: italic; opacity: .7; }
 
   @media (max-width: 760px) {
     .tarjeta { width: calc(50% - 8px); aspect-ratio: 3 / 5; }
@@ -140,6 +160,10 @@
 </section>
 
 <section class="pantalla" id="galeria">
+  <div class="progreso">
+    <p id="cuenta"></p>
+    <div class="linea" id="linea" role="progressbar" aria-label="Razones descubiertas" aria-valuemin="0"><span></span></div>
+  </div>
   <div class="tarjetas" id="tarjetas"></div>
   <p class="aviso" id="aviso"></p>
 </section>
@@ -147,25 +171,20 @@
 <section class="pantalla" id="detalle">
   <article class="carta">
     <h2 class="titulo" id="de"></h2>
-    <p class="mensaje" id="mensaje"></p>
-    <div class="fotos" id="fotos"></div>
+    <div id="contenido"></div>
+    <section class="razones" id="razones">
+      <h3 id="tituloRazones"></h3>
+      <ol id="lista"></ol>
+    </section>
   </article>
   <button class="boton" id="volver">Volver</button>
 </section>
 
+<script src="datos.js"></script>
 <script>
 /* ===== CONFIGURACIÓN ===== */
 // Día del cumpleaños (AAAA-MM-DD). Las horas son de Bogotá.
 const FECHA = "2026-12-03";
-// hora: formato de 24 horas. foto: portada de la tarjeta. mensaje: sus palabras.
-// fotos: fotos con ella, ej. ["fotos/valeria-1.jpg", "fotos/valeria-2.jpg"]
-const PERSONAS = [
-  { nombre: "valeria",  hora: 10, foto: "", mensaje: "", fotos: [] },
-  { nombre: "hellen",   hora: 13, foto: "", mensaje: "", fotos: [] },
-  { nombre: "camilo",   hora: 16, foto: "", mensaje: "", fotos: [] },
-  { nombre: "cristian", hora: 19, foto: "", mensaje: "", fotos: [] },
-  { nombre: "abby",     hora: 22, foto: "", mensaje: "", fotos: [] },
-];
 /* ========================= */
 
 // Imagen de prueba a color mientras no estén las fotos reales
@@ -193,17 +212,48 @@ document.querySelectorAll(".continuar").forEach(b => b.addEventListener("click",
 
 /* Vista de cada persona */
 const galeria = pantallas.findIndex(p => p.id === "galeria");
-function abrir(i) {
-  const p = PERSONAS[i];
-  document.getElementById("de").textContent = p.nombre[0].toUpperCase() + p.nombre.slice(1);
-  document.getElementById("mensaje").textContent = p.mensaje || "Aquí van las palabras de " + p.nombre + ".";
-  const fotos = p.fotos.length ? p.fotos : [fotoPrueba(i), fotoPrueba(i + 1)];
-  document.getElementById("fotos").replaceChildren(...fotos.map(src => {
+function mayuscula(t) { return t[0].toUpperCase() + t.slice(1); }
+function elemento(tag, texto, clase) {
+  const e = document.createElement(tag);
+  if (texto) e.textContent = texto;
+  if (clase) e.className = clase;
+  return e;
+}
+function grupoFotos(fotos, nombre) {
+  const g = elemento("div", "", "fotos");
+  fotos.forEach(src => {
+    const f = elemento("figure");
     const img = new Image();
     img.src = src;
-    img.alt = "Foto con " + p.nombre;
-    return img;
-  }));
+    img.alt = "Foto de Valentina con " + nombre;
+    f.appendChild(img);
+    g.appendChild(f);
+  });
+  return g;
+}
+function abrir(i) {
+  const p = PERSONAS[i];
+  const nombre = mayuscula(p.nombre);
+  document.getElementById("de").textContent = `De ${nombre} para Valentina`;
+
+  // Una foto grande al inicio y las demás en parejas, repartidas entre los párrafos
+  const [principal, ...resto] = p.fotos;
+  const parejas = [];
+  for (let k = 0; k < resto.length; k += 2) parejas.push(resto.slice(k, k + 2));
+  const parrafos = p.carta.map(t => elemento("p", t));
+  if (!parrafos.length) parrafos.push(elemento("p", `Aquí van las palabras de ${nombre}.`, "pendiente"));
+  const bloques = principal ? [grupoFotos([principal], nombre)] : [elemento("p", "Aquí van las fotos.", "pendiente")];
+  const cada = Math.max(1, Math.ceil(parrafos.length / (parejas.length + 1)));
+  parrafos.forEach((par, k) => {
+    bloques.push(par);
+    if ((k + 1) % cada === 0 && k < parrafos.length - 2 && parejas.length) bloques.push(grupoFotos(parejas.shift(), nombre));
+  });
+  parejas.forEach(f => bloques.push(grupoFotos(f, nombre)));
+  document.getElementById("contenido").replaceChildren(...bloques);
+
+  document.getElementById("razones").hidden = !p.razones.length;
+  document.getElementById("tituloRazones").textContent = `${p.razones.length} razones por las que te quiero`;
+  document.getElementById("lista").replaceChildren(...p.razones.map(r => elemento("li", r)));
   mostrar(pantallas.findIndex(x => x.id === "detalle"));
 }
 document.getElementById("volver").addEventListener("click", () => mostrar(galeria));
@@ -225,7 +275,7 @@ const desbloqueos = PERSONAS.map(p =>
 const tarjetas = PERSONAS.map((p, i) => {
   const t = document.createElement("button");
   t.className = "tarjeta bloqueada";
-  t.innerHTML = `<img alt="" src="${p.foto || fotoPrueba(i)}">
+  t.innerHTML = `<img alt="" src="${p.foto || fotoPrueba(i)}" style="object-position:${p.posicion}">
     <div class="contador"><span>Se abre en</span><b></b></div>
     <div class="nombre">${p.nombre[0].toUpperCase() + p.nombre.slice(1)}</div>`;
   // Con cursor: clic abre. En celular: primer toque muestra el color, segundo toque abre.
@@ -242,8 +292,16 @@ const tarjetas = PERSONAS.map((p, i) => {
 
 function dosDigitos(n) { return String(n).padStart(2, "0"); }
 
+const totalRazones = PERSONAS.reduce((n, p) => n + p.razones.length, 0);
+
 function actualizar() {
   const ahora = Date.now();
+  const descubiertas = PERSONAS.reduce((n, p, i) => n + (ahora >= desbloqueos[i] ? p.razones.length : 0), 0);
+  document.getElementById("cuenta").textContent = `${descubiertas} de ${totalRazones} razones descubiertas`;
+  const linea = document.getElementById("linea");
+  linea.setAttribute("aria-valuemax", totalRazones);
+  linea.setAttribute("aria-valuenow", descubiertas);
+  linea.firstElementChild.style.width = (100 * descubiertas / totalRazones) + "%";
   tarjetas.forEach((t, i) => {
     const falta = Math.max(0, Math.ceil((desbloqueos[i] - ahora) / 1000));
     const abierta = falta === 0;
