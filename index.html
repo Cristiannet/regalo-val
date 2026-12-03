@@ -271,6 +271,7 @@ for (let i = 0; i < 14; i++) {
 /* Tarjetas */
 const desbloqueos = PERSONAS.map(p =>
   new Date(`${FECHA}T${String(p.hora).padStart(2, "0")}:00:00-05:00`).getTime());
+desbloqueos.fill(0); // vista previa: todo desbloqueado
 
 const tarjetas = PERSONAS.map((p, i) => {
   const t = document.createElement("button");
