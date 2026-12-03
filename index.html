@@ -80,6 +80,7 @@
   .contador b { font-size: clamp(18px, 2.2vw, 32px); font-variant-numeric: lining-nums tabular-nums; }
   .contador span { font-size: 17px; font-style: italic; }
   .abierta .contador { display: none; }
+  .bloqueada .nombre { visibility: hidden; }
   .aviso { margin-top: 20px; font-size: 18px; font-style: italic; }
   .aviso:not(:empty) { padding: 4px 18px; border-radius: 30px; background: rgba(255,250,240,.85); }
 
@@ -248,7 +249,7 @@ function actualizar() {
     const abierta = falta === 0;
     t.classList.toggle("abierta", abierta);
     t.classList.toggle("bloqueada", !abierta);
-    t.setAttribute("aria-label", PERSONAS[i].nombre + (abierta ? ", desbloqueada" : ", bloqueada"));
+    t.setAttribute("aria-label", abierta ? PERSONAS[i].nombre + ", desbloqueada" : "Tarjeta bloqueada");
     const h = Math.floor(falta / 3600);
     t.querySelector("b").textContent =
       `${dosDigitos(h)}:${dosDigitos(Math.floor(falta / 60) % 60)}:${dosDigitos(falta % 60)}`;
