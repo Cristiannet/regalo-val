@@ -74,7 +74,6 @@ const PERSONAS = [
       "Siempre me escuchas y me aconsejas",
       "siempre me tratas bien desde el momento en que nos conocimos",
       "Te confío mi vida",
-      "Te tengo un cariño y aprecio inigualable",
       "siempre que te necesito estas ahí para mi",
       "estoy orgulloso de ti y quiero ver cómo te superas y cumples tus sueños cada día"
     ],
@@ -91,8 +90,23 @@ const PERSONAS = [
     "hora": 19,
     "posicion": "45% 40%",
     "foto": "fotos/cristian-portada.jpg",
-    "carta": [],
-    "razones": [],
+    "carta": [
+      "Mi querida Val, ¿cómo has pasado tu día? ¿Estás feliz en este momento? Jajaja, espero que sí. Desde el momento en que pensé en esta idea me imaginé tu emoción: cómo en cada momento sentirías alegría al ver cada carta y cómo en cada palabra te sentirías la mujer más amada del mundo.",
+      "Hoy te quiero dedicar unas palabras que quiero que te queden para el resto de tu vida… Te quiero, mi Val, te quiero con mi alma. Eres la persona que Dios me ha dado para dar alegría a mis días, consejo a mi vida y los regaños necesarios. Eres el regalo más hermoso que la vida me ha dado y siempre le agradeceré por eso.",
+      "Sé que te parece repetitivo, pero poder decirte hermana es uno de mis mayores privilegios. Quiero que siga así por mucho tiempo más, hasta que el tiempo nos lo permita.",
+      "No sé cuánto tenga el destino para nosotros, ni sé si nos permitirá vernos en nuestro mejor momento, pero si por alguna razón la vida nos separa, quiero que sepas que siempre tendrás un admirador, un apoyo y un fan de tus logros.",
+      "Nunca pienses que alguna vez preferiría a alguien por encima de ti, que te odio o que eres la amiga fea. Piensa en que:\neres mi amiga,\nmi hermana,\nmi compañera\ny una razón para mejorar día a día.",
+      "Por último, quiero decirte que espero que tus 22 superen a tus 21: que visites más países, más lugares, que tengas más amigos y todo lo bueno que te pasó, pero muchísimo más. Y que pueda seguir acompañándote en todos esos logros, porque, al fin y al cabo, I will follow you to the end of the world.",
+      "Con amor,\nC."
+    ],
+    "razones": [
+      "Eres la luz de mis caminos",
+      "No importa la hora, siempre estás para mí",
+      "Eres la persona más noble que conozco",
+      "Tienes el corazón más lindo del mundo",
+      "Tus palabras son sabiduría pura",
+      "Que seas parte de mi familia y yo de la tuya"
+    ],
     "fotos": [
       "fotos/cristian-1.jpg",
       "fotos/cristian-2.jpg",
