@@ -31,7 +31,7 @@ const PERSONAS = [
     "nombre": "hellen",
     "hora": 13,
     "posicion": "50% 50%",
-    "foto": "",
+    "foto": "fotos/hellen-portada.jpg",
     "carta": [
       "Morcilla, hoy se cumple un año más de tu vida, un año lleno de amor, aprendizajes y experiencias maravillosas. Me alegra profundamente verte crecer y, sobre todo, me siento inmensamente orgullosa de la persona en la que te estás convirtiendo. Una persona llena de virtudes, amor, bondad y abundancia. De verdad, son tantas las cosas hermosas que habitan en tu alma y en tu corazón que todo lo que haces termina desbordando esa misma belleza que llevas dentro. Así eres tú, mi morcilla: una persona maravillosa.",
       "Me hace muy feliz saber que hoy comienza un año más en el que podré seguir disfrutando de tu compañía, de tu amor, de tus consejos, de tu apoyo y de esa mano que sé que siempre estará ahí para mí. Como cuando éramos niñas y nos escuchábamos en el colegio, cuando buscábamos en la otra un espacio para desahogarnos, compartir nuestras alegrías y tristezas y, si era necesario, prestarnos el hombro para llorar. Qué bonito es pensar en todo lo que hemos vivido y saber que, a pesar del tiempo y de las etapas que hemos atravesado, seguimos teniendo ese vínculo tan especial.",
@@ -48,7 +48,15 @@ const PERSONAS = [
       "te quiero por el corazón tan lindo que tienes y valoro profundamente tu amistad",
       "te quiero morcilla porque eres una mujer  impresionante, realmente las razones quedan cortas siempre tendrás un lugar en mi corazón y te amaré"
     ],
-    "fotos": []
+    "fotos": [
+      "fotos/hellen-1.jpg",
+      "fotos/hellen-2.jpg",
+      "fotos/hellen-3.jpg",
+      "fotos/hellen-4.jpg",
+      "fotos/hellen-5.jpg",
+      "fotos/hellen-6.jpg",
+      "fotos/hellen-7.jpg"
+    ]
   },
   {
     "nombre": "camilo",
